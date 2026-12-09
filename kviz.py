@@ -35,7 +35,20 @@ otazky = [
         },
         "spravna_odpoved": "a",
     },
+    {
+        "otazka": "Jak se nazývá součást počítače určená k ukládání dat?",
+        "moznosti": {
+            "a": "Monitor",
+            "b": "Klávesnice",
+            "c": "Disk",
+        },
+        "spravna_odpoved": "c",
+    },
 ]
+
+jmeno = input("Zadej své jméno: ").strip()
+print("Vítej, " + jmeno + "!")
+print()
 
 skore = 0
 maximalni_skore = len(otazky)
@@ -55,12 +68,13 @@ for polozka in otazky:
     else:
         print("Špatně!")
 
+    print("Aktuální počet bodů: " + str(skore))
     print()
 
 print("Získal/a jsi " + str(skore) + " ze " + str(maximalni_skore) + " bodů.")
 
 if skore == maximalni_skore:
-    print("Výborně")
+    print("Výborně!")
 elif skore * 2 >= maximalni_skore:
     print("Dobrá práce")
 else:
