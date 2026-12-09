@@ -26,6 +26,15 @@ otazky = [
         },
         "spravna_odpoved": "a",
     },
+    {
+        "otazka": "Jaká je základní jednotka času?",
+        "moznosti": {
+            "a": "Sekunda",
+            "b": "Minuta",
+            "c": "Hodina",
+        },
+        "spravna_odpoved": "a",
+    },
 ]
 
 skore = 0
@@ -38,7 +47,7 @@ for polozka in otazky:
     print("b) " + polozka["moznosti"]["b"])
     print("c) " + polozka["moznosti"]["c"])
 
-    odpoved = input("Zadej písmeno odpovědi (a, b nebo c): ")
+    odpoved = input("Zadej písmeno odpovědi (a, b nebo c): ").strip().lower()
 
     if odpoved == polozka["spravna_odpoved"]:
         print("Správně!")
@@ -49,3 +58,10 @@ for polozka in otazky:
     print()
 
 print("Získal/a jsi " + str(skore) + " ze " + str(maximalni_skore) + " bodů.")
+
+if skore == maximalni_skore:
+    print("Výborně")
+elif skore * 2 >= maximalni_skore:
+    print("Dobrá práce")
+else:
+    print("Zkus to znovu")
